@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0c12">
+  <meta name="theme-color" content="#10091f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ASCENDING">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="description" content="ASCENDING — your personal growth dashboard.">
   <title>ASCENDING — Your daily system</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -13,6 +17,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="launch-splash" id="launchSplash" aria-label="ASCENDING — Plan, Improve, Achieve" role="status"><img src="assets/splash-screen.jpg" alt="ASCENDING — Your journey starts here"></div>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <div class="app-shell">
     <aside class="sidebar">
@@ -234,6 +239,7 @@
     </form>
   </div>
   <div class="toast" id="toast"></div>
+  <script>window.addEventListener("load",()=>{const splash=document.getElementById("launchSplash");if(splash){setTimeout(()=>{splash.classList.add("launch-splash-hidden");setTimeout(()=>splash.remove(),650);},1350);}});</script>
   <script src="app.js"></script>
 </body>
 </html>

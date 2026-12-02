@@ -2,8 +2,13 @@
   "name": "ASCENDING",
   "short_name": "ASCENDING",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0c12",
-  "theme_color": "#0b0c12",
-  "description": "A personal dashboard for routines, habits and progress."
+  "background_color": "#080510",
+  "theme_color": "#10091f",
+  "description": "A personal dashboard for routines, habits and progress.",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
 }
