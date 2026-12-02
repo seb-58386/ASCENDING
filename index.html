@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c12">
+  <meta name="description" content="ASCENDING — your personal growth dashboard.">
+  <title>ASCENDING — Your daily system</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="ASCENDING home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>ASCENDING<small>YOUR DAILY SYSTEM</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">☷</span> My routine</button>
+        <button class="nav-item" data-view="goals"><span class="nav-icon">◎</span> Goals & habits</button>
+        <button class="nav-item" data-view="profile"><span class="nav-icon">◉</span> My profile</button>
+      </nav>
+      <div class="side-label side-label-spaced">YOUR AREAS</div>
+      <div class="area-nav">
+        <button class="area-link" data-open-view="skincare"><i class="dot lilac"></i> Skincare</button>
+        <button class="area-link" data-open-view="fitness"><i class="dot mint"></i> Fitness</button>
+        <button class="area-link" data-category="Reading"><i class="dot amber"></i> Reading</button>
+        <button class="area-link" data-category="Nutrition"><i class="dot coral"></i> Nutrition</button>
+        <button class="area-link" data-category="Sleep"><i class="dot blue"></i> Sleep</button>
+        <button class="area-link" data-category="Planning"><i class="dot pink"></i> Planning</button>
+      </div>
+      <div class="side-label side-label-spaced">YOUR PROGRESS</div>
+      <div class="area-nav">
+        <button class="area-link" data-open-view="achievements"><i class="dot lilac"></i> Achievements & XP</button>
+        <button class="area-link" data-open-view="water"><i class="dot blue"></i> Water tracker</button>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="mini-profile" data-open-view="profile"><div class="avatar" id="sidebarAvatar">A</div><div><strong id="sidebarUsername">Your space</strong><small id="sidebarLevel">Level 1 · Rising</small></div><span class="online-dot"></span></button>
+        <p>SMALL STEPS. BIG CHANGE.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark"><span></span><span></span><span></span></span> ASCENDING</div>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-name">Overview</strong></div>
+        <div class="top-actions"><span class="today-pill"><i></i> TODAY</span><button class="icon-button" id="themeHint" title="Your focus">✧</button><button class="top-avatar" id="topAvatar" data-open-view="profile" aria-label="Open profile">A</button></div>
+      </header>
+
+      <section class="view active" id="overview-view">
+        <div class="welcome-row">
+          <div><div class="eyebrow" id="long-date">YOUR DAY</div><h1 id="greeting">Good evening<span>.</span></h1><p class="subheading">A little progress every day adds up. Let's make today count.</p></div>
+          <button class="primary-button" id="addTaskTop"><span>＋</span> Add a task</button>
+        </div>
+
+        <div class="hero-grid">
+          <article class="progress-hero panel">
+            <div class="hero-top"><div><div class="eyebrow light">TODAY'S MOMENTUM</div><h2>You're building<br>something great.</h2></div><div class="sparkle">✦</div></div>
+            <div class="progress-bottom">
+              <div class="ring-wrap"><svg class="progress-ring" viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="49"></circle><circle class="ring-value" id="progressCircle" cx="60" cy="60" r="49"></circle></svg><div class="ring-label"><strong id="progressPercent">0%</strong><span>COMPLETE</span></div></div>
+              <div class="hero-stats"><div><strong id="completedCount">0</strong><span>Completed</span></div><div><strong id="remainingCount">0</strong><span>Remaining</span></div><div><strong id="totalCount">0</strong><span>Today's tasks</span></div></div>
+            </div>
+            <div class="hero-foot"><span>✧ Consistency beats perfection.</span><span id="momentumMessage">Let's get started</span></div>
+          </article>
+          <article class="quote-card panel">
+            <div class="quote-icon">“</div><div class="eyebrow">A THOUGHT TO TAKE WITH YOU</div>
+            <blockquote id="dailyQuote">The secret of getting ahead is getting started.</blockquote>
+            <div class="quote-author" id="quoteAuthor">— Mark Twain</div>
+            <div class="quote-decoration">✳</div>
+          </article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR SNAPSHOT</div><h2>This week's progress</h2></div><span class="muted-tag">LAST 7 DAYS</span></div>
+        <div class="stats-grid">
+          <article class="stat-card panel"><div class="stat-head"><span>Weekly completion</span><span class="stat-icon lilac-bg">↗</span></div><strong id="weeklyPercent">0%</strong><small id="weeklySub">Keep showing up</small><div class="tiny-bars" id="weeklyBars"></div></article>
+          <article class="stat-card panel"><div class="stat-head"><span>Current streak</span><span class="stat-icon mint-bg">♨</span></div><strong><span id="streakCount">0</span><em> days</em></strong><small>Days with at least one task done</small><div class="streak-track"><span id="streakFill"></span></div></article>
+          <article class="stat-card panel"><div class="stat-head"><span>Daily score</span><span class="stat-icon amber-bg">✦</span></div><strong id="dailyScore">0<em>/100</em></strong><small>Based on today's completed tasks</small><div class="score-track"><span id="scoreFill"></span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel routine-panel">
+            <div class="panel-heading"><div><div class="eyebrow">STAY ON TRACK</div><h2>Today's routine</h2></div><button class="text-button" data-open-view="tasks">View all <span>→</span></button></div>
+            <div class="routine-list" id="dashboardTasks"></div>
+            <button class="add-inline" id="addTaskInline">＋ Add another task</button>
+          </section>
+          <section class="panel areas-panel">
+            <div class="panel-heading"><div><div class="eyebrow">BALANCE YOUR LIFE</div><h2>Your focus areas</h2></div><span class="tiny-caption">6 AREAS</span></div>
+            <div class="area-cards" id="areaCards"></div>
+          </section>
+        </div>
+        <div class="bottom-grid">
+          <section class="panel goal-strip"><div class="goal-icon">◎</div><div><div class="eyebrow">KEEP YOUR EYES ON IT</div><h3 id="goalHeadline">Make today a 1% better day.</h3><p id="goalSub">Small actions create lasting habits.</p></div><button class="text-button" data-open-view="goals">Your goals →</button></section>
+          <section class="panel quick-panel"><div class="eyebrow">QUICK ADD</div><div class="quick-actions"><button data-quick="Water"><span>💧</span> Water</button><button data-quick="Workout"><span>🏃</span> Workout</button><button data-quick="Read 10 pages"><span>📖</span> Read</button><button data-quick="Journal"><span>✍️</span> Journal</button></div></section>
+        </div>
+      </section>
+
+      <section class="view" id="tasks-view">
+        <div class="welcome-row"><div><div class="eyebrow">MAKE IT HAPPEN</div><h1>My routine<span>.</span></h1><p class="subheading">Your day, organised around what matters.</p></div><button class="primary-button" id="addTaskPage"><span>＋</span> Add a task</button></div>
+        <div class="task-toolbar panel"><div class="filter-group" id="filters"><button class="filter active" data-filter="All">All tasks</button><button class="filter" data-filter="Pending">To do</button><button class="filter" data-filter="Done">Completed</button></div><span id="taskSummary" class="muted-tag">0 TASKS</span></div>
+        <div class="panel full-task-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR CHECKLIST</div><h2 id="taskListTitle">Everything for today</h2></div><span class="date-chip" id="taskDate"></span></div><div id="allTasks" class="all-tasks"></div></div>
+      </section>
+
+
+      <section class="view" id="skincare-view">
+        <div class="welcome-row">
+          <div><div class="eyebrow">YOUR PERSONAL SKINCARE SPACE</div><h1>Skincare<span>.</span></h1><p class="subheading">A simple place to organise your routines and keep track of your products.</p></div>
+          <button class="primary-button" id="addProductTop"><span>＋</span> Add a product</button>
+        </div>
+        <div class="skin-intro panel">
+          <div class="skin-intro-icon">✧</div>
+          <div><strong>Your routine, your rules.</strong><p>These are gentle starter suggestions. Edit, remove or add steps to make the routines your own. You don't need lots of products to have a routine.</p></div>
+          <span class="skin-date" id="skinToday"></span>
+        </div>
+        <div class="skin-routine-grid">
+          <section class="panel skin-routine-card">
+            <div class="skin-card-head"><div><div class="eyebrow">START THE DAY</div><h2><span>☀</span> Morning routine</h2><p>Keep it comfortable and consistent.</p></div><span class="routine-count" id="amCount">0/0</span></div>
+            <div class="skin-progress"><span id="amProgress"></span></div>
+            <div class="skin-step-list" id="amSteps"></div>
+            <button class="add-skin-step" data-add-step="morning">＋ Add morning step</button>
+          </section>
+          <section class="panel skin-routine-card">
+            <div class="skin-card-head"><div><div class="eyebrow">WIND DOWN</div><h2><span>☾</span> Evening routine</h2><p>A calm finish to your day.</p></div><span class="routine-count" id="pmCount">0/0</span></div>
+            <div class="skin-progress evening"><span id="pmProgress"></span></div>
+            <div class="skin-step-list" id="pmSteps"></div>
+            <button class="add-skin-step" data-add-step="evening">＋ Add evening step</button>
+          </section>
+        </div>
+        <section class="panel skin-products-panel">
+          <div class="panel-heading"><div><div class="eyebrow">WHAT YOU USE</div><h2>Your product collection</h2><p class="skin-muted">Keep useful details in one place. Prices and notes are optional.</p></div><button class="secondary-button" id="addProductInline">＋ Add product</button></div>
+          <div class="skin-product-grid" id="skinProducts"></div>
+        </section>
+        <section class="skin-bottom-grid">
+          <article class="panel skin-tip"><span class="skin-tip-icon">✦</span><div><div class="eyebrow">A LITTLE REMINDER</div><strong>Keep it simple.</strong><p>Introduce changes one at a time, follow product directions, and stop using anything that irritates your skin. If you have a skin concern, ask a parent or guardian about speaking with a pharmacist or healthcare professional.</p></div></article>
+          <article class="panel skin-history"><div class="eyebrow">TODAY'S CHECK-IN</div><h3 id="skinCheckinTitle">Your routines are ready.</h3><p id="skinCheckinText">Tick off each step as you go. Your check-ins are saved on this device.</p><div class="skin-total-progress"><span id="skinTotalProgress"></span></div><small id="skinTotalLabel">0% completed today</small></article>
+        </section>
+      </section>
+
+
+      <section class="view" id="fitness-view">
+        <div class="welcome-row">
+          <div><div class="eyebrow">MOVE • BUILD • RECOVER</div><h1>Fitness<span>.</span></h1><p class="subheading">Track movement you enjoy, celebrate consistency and give yourself time to recover.</p></div>
+          <button class="primary-button" id="addWorkoutTop"><span>＋</span> Log activity</button>
+        </div>
+        <div class="fitness-hero panel">
+          <div class="fitness-hero-copy"><div class="eyebrow">YOUR MOVEMENT JOURNAL</div><h2>Progress is built<br/>one session at a time.</h2><p>There is no perfect workout. Walking, cycling, sports, dancing and strength sessions all count as movement.</p></div>
+          <div class="fitness-hero-art"><div class="fitness-orbit orbit-one"></div><div class="fitness-orbit orbit-two"></div><div class="fitness-figure">↗</div><span class="fitness-spark spark-one">✦</span><span class="fitness-spark spark-two">✧</span></div>
+        </div>
+        <div class="fitness-stats">
+          <article class="panel fitness-stat"><span class="fitness-stat-icon">◷</span><div><small>THIS WEEK</small><strong id="fitnessWeekMinutes">0 <em>min</em></strong><span>Time spent moving</span></div></article>
+          <article class="panel fitness-stat"><span class="fitness-stat-icon">✦</span><div><small>SESSIONS</small><strong id="fitnessWeekSessions">0</strong><span>Activities logged this week</span></div></article>
+          <article class="panel fitness-stat"><span class="fitness-stat-icon">◎</span><div><small>ALL-TIME</small><strong id="fitnessAllSessions">0</strong><span>Sessions in your journal</span></div></article>
+        </div>
+        <div class="fitness-main-grid">
+          <section class="panel fitness-log-panel">
+            <div class="panel-heading"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Movement journal</h2><p>Log a session whenever it suits you.</p></div><button class="secondary-button" id="addWorkoutInline">＋ Log activity</button></div>
+            <div class="fitness-log-list" id="fitnessLogList"></div>
+          </section>
+          <section class="panel fitness-quick-panel">
+            <div class="eyebrow">QUICK LOG</div><h2>What did you do?</h2><p>Choose an activity to quickly add it to your journal.</p>
+            <div class="fitness-quick-grid">
+              <button data-quick-workout="Walking"><span>🚶</span>Walking</button>
+              <button data-quick-workout="Cycling"><span>🚲</span>Cycling</button>
+              <button data-quick-workout="Sports"><span>🏀</span>Sports</button>
+              <button data-quick-workout="Workout"><span>💪</span>Workout</button>
+              <button data-quick-workout="Stretching"><span>🧘</span>Stretching</button>
+              <button data-quick-workout="Other"><span>✧</span>Other</button>
+            </div>
+            <div class="fitness-note"><span>✦</span><p>Listen to your body, take rest days and keep movement enjoyable. You don't need to track calories, weight or compete with anyone.</p></div>
+          </section>
+        </div>
+        <section class="panel fitness-history-panel">
+          <div class="panel-heading"><div><div class="eyebrow">YOUR RECENT MOMENTUM</div><h2>Last 7 days</h2><p>A simple view of the activities you've recorded.</p></div></div>
+          <div class="fitness-week-bars" id="fitnessWeekBars"></div>
+        </section>
+      </section>
+
+      <section class="view" id="achievements-view">
+        <div class="welcome-row"><div><div class="eyebrow">EVERY STEP EARNS MOMENTUM</div><h1>Achievements<span>.</span></h1><p class="subheading">Earn XP for showing up. Your progress is about consistency, not perfection.</p></div></div>
+        <div class="xp-hero panel"><div><div class="eyebrow light">YOUR ASCENDING LEVEL</div><h2><span id="xpLevel">Level 1</span> <small id="xpTitle">Rising</small></h2><p><strong id="xpTotal">0 XP</strong> earned so far</p><div class="xp-track"><span id="xpProgress"></span></div><small id="xpNext">0 / 100 XP to next level</small></div><div class="xp-emblem">✦</div></div>
+        <div class="achievement-stats"><article class="panel"><span>✧</span><strong id="achievementCount">0</strong><small>Achievements unlocked</small></article><article class="panel"><span>↗</span><strong id="achievementTasks">0</strong><small>Tasks completed</small></article><article class="panel"><span>💧</span><strong id="achievementWater">0 ml</strong><small>Water logged today</small></article></div>
+        <section class="panel achievement-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR MILESTONES</div><h2>Achievement collection</h2></div><span class="muted-tag" id="achievementProgressLabel">0 UNLOCKED</span></div><div class="achievement-grid" id="achievementGrid"></div></section>
+      </section>
+
+      <section class="view" id="water-view">
+        <div class="welcome-row"><div><div class="eyebrow">A LITTLE CARE THROUGHOUT THE DAY</div><h1>Water tracker<span>.</span></h1><p class="subheading">Keep a simple record of the water you drink. Adjust your goal to suit your day.</p></div></div>
+        <div class="water-layout">
+          <section class="panel water-main"><div class="eyebrow">TODAY'S HYDRATION</div><div class="water-display"><div class="water-glass"><div class="water-fill" id="waterFill"></div><span>💧</span></div><div><strong id="waterTotal">0 ml</strong><small id="waterGoalLabel">of 2,000 ml goal</small><div class="water-percent" id="waterPercent">0% complete</div></div></div><div class="water-progress"><span id="waterProgress"></span></div><div class="water-actions"><button class="primary-button" data-water-add="250">＋ 250 ml</button><button class="secondary-button" data-water-add="500">＋ 500 ml</button><button class="secondary-button" id="waterCustom">Custom amount</button></div><div class="water-note">💡 Your needs vary with activity, weather and health. This is a flexible personal tracker, not a medical target.</div></section>
+          <section class="panel water-settings"><div class="eyebrow">YOUR DAILY TARGET</div><h2>Set your goal</h2><p>Choose a gentle target that works for you. You can change it any time.</p><label for="waterGoalInput">Daily goal (ml)</label><input id="waterGoalInput" type="number" min="250" max="6000" step="250" value="2000"><button class="secondary-button" id="saveWaterGoal">Save daily goal</button><div class="water-reset"><strong id="waterEntryCount">0 drinks logged</strong><small>Your log resets automatically each new day.</small></div></section>
+        </div>
+        <section class="panel water-history"><div class="panel-heading"><div><div class="eyebrow">TODAY'S LOG</div><h2>Recent drinks</h2></div><button class="text-button" id="undoWater">Undo last entry</button></div><div id="waterEntries" class="water-entries"></div></section>
+      </section>
+
+      <section class="view" id="profile-view">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR SPACE, YOUR JOURNEY</div><h1>My profile<span>.</span></h1><p class="subheading">A snapshot of who you are and how far you've come.</p></div></div>
+        <section class="profile-hero panel">
+          <div class="profile-identity"><div class="profile-avatar-wrap"><div class="profile-avatar" id="profileAvatar">A</div><label class="avatar-edit" for="profilePhotoInput" title="Change profile picture">✎</label><input id="profilePhotoInput" type="file" accept="image/*" hidden></div><div class="profile-name-block"><div class="eyebrow">ASCENDING MEMBER</div><h2 id="profileDisplayName">Your space</h2><p id="profileHandle">@yourspace</p><p class="profile-about" id="profileAbout">Your journey starts here.</p><span class="profile-rank" id="profileRank">✦ Rising · Level 1</span></div></div>
+          <div class="profile-xp"><div><strong id="profileXP">0 XP</strong><small>total experience</small></div><div class="profile-xp-track"><span id="profileXPBar"></span></div><small id="profileXPNext">0 / 100 XP to next level</small></div>
+        </section>
+        <div class="profile-stats"><article class="panel"><span>✦</span><strong id="profileLevel">1</strong><small>Current level</small></article><article class="panel"><span>🏆</span><strong id="profileAchievements">0</strong><small>Achievements</small></article><article class="panel"><span>✓</span><strong id="profileTasks">0</strong><small>Tasks completed</small></article><article class="panel"><span>🔥</span><strong id="profileStreak">0</strong><small>Day streak</small></article></div>
+        <div class="profile-columns"><section class="panel profile-edit-panel"><div class="eyebrow">MAKE IT YOURS</div><h2>Personal details</h2><p>Choose how your profile appears inside ASCENDING.</p><label for="profileNameInput">Display name</label><input id="profileNameInput" maxlength="24" placeholder="Enter your username"><label for="profileBioInput">About me</label><textarea id="profileBioInput" maxlength="120" rows="3" placeholder="A little about your journey..."></textarea><button class="primary-button" id="saveProfile">Save profile</button><small class="profile-private-note">Your profile details and photo are saved on this device.</small></section>
+        <section class="panel profile-highlights"><div class="eyebrow">YOUR JOURNEY SO FAR</div><h2>Progress highlights</h2><div class="profile-highlight-row"><span>💧</span><div><strong id="profileWater">0 ml</strong><small>Water logged today</small></div></div><div class="profile-highlight-row"><span>📅</span><div><strong id="profileJoined">Today</strong><small>Journey started</small></div></div><button class="secondary-button" data-open-view="achievements">View achievement collection →</button></section></div>
+      </section>
+
+      <section class="view" id="goals-view">
+        <div class="welcome-row"><div><div class="eyebrow">THINK LONG TERM</div><h1>Goals & habits<span>.</span></h1><p class="subheading">Give your daily actions somewhere to lead.</p></div></div>
+        <div class="goal-cards">
+          <article class="goal-card panel"><div class="goal-card-icon lilac-bg">✧</div><div class="eyebrow">DAILY STANDARD</div><h2>Show up consistently</h2><p>Complete at least one meaningful task each day. Build the habit before chasing perfection.</p><div class="goal-progress"><span id="goalProgressBar"></span></div><small id="goalProgressText">Today's progress: 0%</small></article>
+          <article class="goal-card panel"><div class="goal-card-icon mint-bg">⌁</div><div class="eyebrow">YOUR STREAK</div><h2><span id="goalStreak">0</span> day streak</h2><p>Every day you complete a task is another vote for the person you're becoming.</p><div class="streak-dots" id="streakDots"></div><small>Last 7 days</small></article>
+          <article class="goal-card panel"><div class="goal-card-icon amber-bg">◎</div><div class="eyebrow">PERSONAL FOCUS</div><h2>Build your own system</h2><p>Use your focus areas to make room for health, learning, organisation and rest.</p><button class="secondary-button" data-open-view="overview">Back to overview</button></article>
+        </div>
+        <div class="panel goals-note"><span class="note-icon">✦</span><div><strong>Remember</strong><p>You don't need a perfect day. You just need a next step. Your progress is stored on this device.</p></div></div>
+      </section>
+
+      <footer class="footer"><span>ASCENDING <i>•</i> VERSION 3.0</span><span>Designed for progress, not perfection.</span></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav"><button class="active" data-view="overview"><span>◫</span>Home</button><button data-view="tasks"><span>☷</span>Routine</button><button data-view="skincare"><span>✧</span>Skin</button><button data-view="fitness"><span>↗</span>Fit</button><button data-view="goals"><span>◎</span>Goals</button><button data-view="water"><span>💧</span>Water</button><button data-view="achievements"><span>✦</span>XP</button><button data-view="profile"><span>◉</span>Me</button></nav>
+
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true">
+    <form class="task-modal" id="taskForm">
+      <button type="button" class="modal-close" id="closeModal">×</button>
+      <div class="eyebrow">MAKE IT COUNT</div><h2>Add to your day</h2><p class="modal-sub">A small action is still progress.</p>
+      <label for="taskName">Task name</label><input id="taskName" maxlength="70" placeholder="e.g. Morning skincare" required>
+      <div class="form-row"><div><label for="taskCategory">Focus area</label><select id="taskCategory"><option>Skincare</option><option>Fitness</option><option>Reading</option><option>Nutrition</option><option>Sleep</option><option>Planning</option><option>Other</option></select></div><div><label for="taskTime">Time (optional)</label><input id="taskTime" type="time"></div></div>
+      <button class="primary-button modal-submit" type="submit">Add task <span>→</span></button>
+    </form>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

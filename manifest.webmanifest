@@ -1,0 +1,9 @@
+{
+  "name": "ASCENDING",
+  "short_name": "ASCENDING",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0c12",
+  "theme_color": "#0b0c12",
+  "description": "A personal dashboard for routines, habits and progress."
+}
