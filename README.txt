@@ -24,3 +24,10 @@ Data and privacy:
 Notes:
 - XP is awarded once per task completion record to prevent repeated toggling from farming XP.
 - Water amounts are user-entered; the default goal is only a starter setting and can be changed. Hydration needs vary between people and days.
+
+
+ASCENDING v8 — PREMIUM REFINEMENT
+- Removed decorative symbols/emojis from the daily quote card; quote and author remain.
+- Fixed top-bar and sidebar avatar sizing with square aspect ratios and circular image cropping.
+- Reworked mobile navigation with full labels, consistent icon spacing, active states, horizontal scrolling, and iPhone safe-area spacing.
+- Refined the visual system with deeper layered backgrounds, clearer contrast, improved cards, borders, focus states, and responsive spacing.

@@ -17,7 +17,15 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="launch-splash" id="launchSplash" aria-label="ASCENDING — Plan, Improve, Achieve" role="status"><img src="assets/splash-screen.jpg" alt="ASCENDING — Your journey starts here"></div>
+  <div class="launch-splash" id="launchSplash" aria-label="ASCENDING is loading" role="status">
+    <div class="splash-content">
+      <div class="splash-symbol"><img src="assets/icon-512.png" alt=""></div>
+      <div class="splash-wordmark">ASCENDING</div>
+      <div class="splash-tagline">PLAN <span>·</span> IMPROVE <span>·</span> ACHIEVE</div>
+      <div class="splash-loader" aria-hidden="true"><span></span></div>
+      <div class="splash-loading-text">Preparing your space</div>
+    </div>
+  </div>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <div class="app-shell">
     <aside class="sidebar">
@@ -75,10 +83,9 @@
             <div class="hero-foot"><span>✧ Consistency beats perfection.</span><span id="momentumMessage">Let's get started</span></div>
           </article>
           <article class="quote-card panel">
-            <div class="quote-icon">“</div><div class="eyebrow">A THOUGHT TO TAKE WITH YOU</div>
+            <div class="eyebrow">QUOTE OF THE DAY</div>
             <blockquote id="dailyQuote">The secret of getting ahead is getting started.</blockquote>
             <div class="quote-author" id="quoteAuthor">— Mark Twain</div>
-            <div class="quote-decoration">✳</div>
           </article>
         </div>
 
@@ -223,11 +230,11 @@
         <div class="panel goals-note"><span class="note-icon">✦</span><div><strong>Remember</strong><p>You don't need a perfect day. You just need a next step. Your progress is stored on this device.</p></div></div>
       </section>
 
-      <footer class="footer"><span>ASCENDING <i>•</i> VERSION 3.0</span><span>Designed for progress, not perfection.</span></footer>
+      <footer class="footer"><span>ASCENDING <i>•</i> VERSION 4.0</span><span>Designed for progress, not perfection.</span></footer>
     </main>
   </div>
 
-  <nav class="mobile-nav"><button class="active" data-view="overview"><span>◫</span>Home</button><button data-view="tasks"><span>☷</span>Routine</button><button data-view="skincare"><span>✧</span>Skin</button><button data-view="fitness"><span>↗</span>Fit</button><button data-view="goals"><span>◎</span>Goals</button><button data-view="water"><span>💧</span>Water</button><button data-view="achievements"><span>✦</span>XP</button><button data-view="profile"><span>◉</span>Me</button></nav>
+  <nav class="mobile-nav" aria-label="Main navigation"><button class="active" data-view="overview"><span aria-hidden="true">⌂</span><small>Home</small></button><button data-view="tasks"><span aria-hidden="true">☷</span><small>Routine</small></button><button data-view="skincare"><span aria-hidden="true">✧</span><small>Skincare</small></button><button data-view="fitness"><span aria-hidden="true">↗</span><small>Fitness</small></button><button data-view="goals"><span aria-hidden="true">◎</span><small>Goals</small></button><button data-view="water"><span aria-hidden="true">◌</span><small>Water</small></button><button data-view="achievements"><span aria-hidden="true">✦</span><small>Achievements</small></button><button data-view="profile"><span aria-hidden="true">◉</span><small>Profile</small></button></nav>
 
   <div class="modal-backdrop" id="taskModal" aria-hidden="true">
     <form class="task-modal" id="taskForm">
@@ -239,7 +246,7 @@
     </form>
   </div>
   <div class="toast" id="toast"></div>
-  <script>window.addEventListener("load",()=>{const splash=document.getElementById("launchSplash");if(splash){setTimeout(()=>{splash.classList.add("launch-splash-hidden");setTimeout(()=>splash.remove(),650);},1350);}});</script>
+  <script>window.addEventListener("load",()=>{const splash=document.getElementById("launchSplash");if(splash){setTimeout(()=>{splash.classList.add("launch-splash-hidden");setTimeout(()=>splash.remove(),650);},1650);}});</script>
   <script src="app.js"></script>
 </body>
 </html>
