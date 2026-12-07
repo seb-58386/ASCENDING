@@ -10,11 +10,12 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="description" content="ASCENDING — your personal growth dashboard.">
   <title>ASCENDING — Your daily system</title>
+  <meta name="theme-color" content="#090a10">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <div class="launch-splash" id="launchSplash" aria-label="ASCENDING is loading" role="status">
@@ -230,7 +231,7 @@
         <div class="panel goals-note"><span class="note-icon">✦</span><div><strong>Remember</strong><p>You don't need a perfect day. You just need a next step. Your progress is stored on this device.</p></div></div>
       </section>
 
-      <footer class="footer"><span>ASCENDING <i>•</i> VERSION 10.0</span><span>Designed for progress, not perfection.</span></footer>
+      <footer class="footer"><span>ASCENDING <i>•</i> VERSION 11.0</span><span>Designed for progress, not perfection.</span></footer>
     </main>
   </div>
 
@@ -247,6 +248,6 @@
   </div>
   <div class="toast" id="toast"></div>
   <script>window.addEventListener("load",()=>{const splash=document.getElementById("launchSplash");if(splash){setTimeout(()=>{splash.classList.add("launch-splash-hidden");setTimeout(()=>splash.remove(),650);},1650);}});</script>
-  <script src="app.js"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
